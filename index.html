@@ -1,0 +1,328 @@
+<!DOCTYPE html>   
+ <html lang="en">    
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>Glow Gic | Premium Skin Science</title>    
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">    
+    <style>    
+        :root {    
+            --soft-pink: #fdf0f0;    
+            --gold: #c5a059;    
+            --deep-rose: #a67c7c;    
+            --white: #ffffff;    
+            --black: #1a1a1a;    
+            --danger: #e63946;    
+        }    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }    
+    body { background-color: var(--white); overflow-x: hidden; }    
+
+    /* --- NAVIGATION BAR --- */    
+    nav {    
+        display: flex; justify-content: space-between; align-items: center;    
+        padding: 15px 5%; background: var(--white);    
+        border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 1000;    
+    }    
+    .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: var(--black); }    
+    .nav-icons { display: flex; gap: 20px; font-size: 18px; cursor: pointer; }    
+
+    /* --- PRODUCT GRID --- */    
+    .hero-banner {    
+        width: 100%; height: 250px; background: var(--soft-pink);    
+        display: flex; flex-direction: column; align-items: center; justify-content: center;    
+        text-align: center; padding: 20px;    
+    }    
+    .hero-banner h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 10px; }    
+
+    .container { padding: 30px 5%; }    
+    .product-grid {    
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));    
+        gap: 25px;    
+    }    
+
+    .product-card {    
+        background: var(--white); border-radius: 5px; overflow: hidden;    
+        transition: all 0.3s ease; border: 1px solid #f9f9f9;    
+    }    
+    .product-card:hover { transform: translateY(-5px); shadow: 0 10px 20px rgba(0,0,0,0.05); }    
+
+    /* --- IMAGE SETTINGS --- */    
+    .product-img {    
+        width: 100%;    
+        aspect-ratio: 1/1;    
+        object-fit: cover; /* Isse image center se adjust hogi aur aju-baju se cut jayegi */    
+        display: block;    
+        background: #f7f7f7;    
+    }    
+
+    .info { padding: 12px; text-align: left; }    
+    .brand-name { font-size: 10px; text-transform: uppercase; color: #888; letter-spacing: 1px; }    
+    .product-name { font-size: 14px; font-weight: 600; margin: 4px 0; color: var(--black); }    
+    .stars { color: var(--gold); font-size: 12px; margin-bottom: 8px; }    
+    .price { font-weight: 600; color: var(--black); font-size: 15px; }    
+
+    .buy-btn {    
+        width: 100%; background: var(--black); color: white; border: none;    
+        padding: 10px; margin-top: 10px; border-radius: 2px; cursor: pointer;    
+        font-size: 12px; font-weight: 600; text-transform: uppercase; transition: 0.3s;    
+    }    
+    .buy-btn:hover { background: var(--gold); }    
+
+    /* --- MODAL --- */    
+    #login-modal {    
+        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;    
+        background: rgba(255,255,255,0.95); z-index: 2000; align-items: center; justify-content: center;    
+    }    
+    .modal-box { width: 90%; max-width: 350px; text-align: center; }    
+    .modal-box h3 { font-family: 'Playfair Display', serif; margin-bottom: 20px; }    
+    input { width: 100%; padding: 15px; margin: 8px 0; border: 1px solid #ddd; outline: none; border-radius: 0; }    
+
+    /* --- PRIVATE ROOM LAYER --- */    
+    #private-layer {    
+        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;    
+        background: #0f0f0f; z-index: 3000; flex-direction: column;    
+    }    
+
+    .video-wrapper { flex: 1; position: relative; background: #000; }    
+    #remote-video { width: 100%; height: 100%; object-fit: cover; }    
+    #local-video {    
+        position: absolute; top: 20px; right: 20px; width: 110px; height: 160px;    
+        background: #222; border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2);    
+    }    
+
+    .chat-overlay {    
+        height: 200px; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);    
+        display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1);    
+    }    
+    #chat-messages { flex: 1; overflow-y: auto; padding: 15px; color: white; font-size: 13px; }    
+    .msg-input-box { display: flex; padding: 10px; background: rgba(0,0,0,0.3); }    
+    .msg-input-box input { background: none; border: none; color: white; margin: 0; padding: 5px; }    
+
+    .comm-controls {    
+        padding: 20px; display: flex; justify-content: space-around; align-items: center;    
+        background: #000; padding-bottom: 40px;    
+    }    
+    .icon-btn {    
+        width: 55px; height: 55px; border-radius: 50%; border: none;    
+        background: #252525; color: white; font-size: 20px; cursor: pointer;    
+    }    
+    .hangup-btn { background: var(--danger) !important; font-size: 24px; }    
+
+    /* Mobile Adjustments */    
+    @media (max-width: 480px) {    
+        .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }    
+        .hero-banner h2 { font-size: 20px; }    
+    }    
+</style>
+
+</head>    
+<body>    <div id="store-layer">    
+    <nav>    
+        <div class="logo">Glow Gic</div>    
+        <div class="nav-icons">🔍 👜</div>    
+    </nav>    
+
+    <div class="hero-banner">    
+        <p style="letter-spacing: 3px; font-size: 10px; margin-bottom: 10px;">THE GOLD STANDARD</p>    
+        <h2>Summer Hydration Series</h2>    
+        <p style="font-size: 12px; color: #666; font-style: italic;">Clean. Molecular. Effective.</p>    
+    </div>    
+
+    <div class="container">    
+        <div class="product-grid" id="product-container">    
+            <div class="product-card">    
+                <img src="https://i.ibb.co/TxFFVSz6/1773044642129.png" class="product-img" alt="Rawaraw Perfume ">    
+                <div class="info">    
+                    <p class="brand-name">Glow Gic</p>    
+                    <p class="product-name">Rawaraw Perfume </p>    
+                    <p class="stars">★★★★★</p>    
+                    <p class="price">$58.00</p>    
+                    <button class="buy-btn" onclick="openLogin()">Add to Bag</button>    
+                </div>    
+            </div>    
+            <div class="product-card">    
+                <img src="https://i.ibb.co/KjNHSxK7/1773044635362.png" class="product-img" alt="12 Min Kiss Tint">    
+                <div class="info">    
+                    <p class="brand-name">Glow Gic</p>    
+                    <p class="product-name">12 Min Kiss Tint</p>    
+                    <p class="stars">★★★★☆</p>    
+                    <p class="price">$42.00</p>    
+                    <button class="buy-btn" onclick="openLogin()">Add to Bag</button>    
+                </div>    
+            </div>    
+            <div class="product-card">    
+                <img src="https://i.ibb.co/v43SKxf9/1773044637860.png" class="product-img" alt="Pankluu Face Glow Serum ">    
+                <div class="info">    
+                    <p class="brand-name">Glow Gic</p>    
+                    <p class="product-name">Pankluu Face Glow Serum </p>    
+                    <p class="stars">★★★★★</p>    
+                    <p class="price">$85.00</p>    
+                    <button class="buy-btn" onclick="openLogin()">Add to Bag</button>    
+                </div>    
+            </div>    
+            <div class="product-card">    
+                <img src="https://i.ibb.co/zWh35Mdh/1773044625231.png" class="product-img" alt="Mineral UV Shield">    
+                <div class="info">    
+                    <p class="brand-name">Glow Gic</p>    
+                    <p class="product-name">Mineral UV Shield</p>    
+                    <p class="stars">★★★★★</p>    
+                    <p class="price">$36.00</p>    
+                    <button class="buy-btn" onclick="openLogin()">Add to Bag</button>    
+                </div>    
+            </div>    
+        </div>    
+    </div>    
+</div>    
+
+<div id="login-modal">    
+    <div class="modal-box">    
+        <h3>Secure Checkout</h3>    
+        <p style="font-size: 12px; margin-bottom: 20px; color: #666;">Enter your member credentials to access private cart.</p>    
+        <input type="text" id="room-id" placeholder="Verification ID">    
+        <input type="password" id="room-pass" placeholder="Password">    
+        <button class="buy-btn" onclick="validateLogin()" style="padding: 15px; margin-top: 20px;">Unlock Connection</button>    
+        <p onclick="closeLogin()" style="margin-top: 20px; font-size: 11px; cursor: pointer; text-decoration: underline;">Back to Store</p>    
+    </div>    
+</div>    
+
+<div id="private-layer">    
+    <div class="video-wrapper">    
+        <video id="remote-video" autoplay playsinline></video>    
+        <video id="local-video" autoplay muted playsinline></video>    
+    </div>    
+
+    <div class="chat-overlay">    
+        <div id="chat-messages"></div>    
+        <div class="msg-input-box">    
+            <input type="text" id="msg-input" placeholder="Type a message...">    
+            <button onclick="sendMsg()" style="background:none; border:none; color:white; font-weight:600;">SEND</button>    
+        </div>    
+    </div>    
+
+    <div class="comm-controls">    
+        <button class="icon-btn" onclick="toggleMic()">🎤</button>    
+        <button class="icon-btn" onclick="startVideoCall()">📹</button>    
+        <button class="icon-btn" onclick="shareScreen()">📺</button>    
+        <button class="icon-btn hangup-btn" onclick="panic()">🆘</button>    
+    </div>    
+</div>    
+
+<script>    
+    let peer;    
+    let dataConn;    
+    let localStream;    
+
+    function openLogin() { document.getElementById('login-modal').style.display = 'flex'; }    
+    function closeLogin() { document.getElementById('login-modal').style.display = 'none'; }    
+
+    function validateLogin() {    
+        const id = document.getElementById('room-id').value;    
+        const pass = document.getElementById('room-pass').value;    
+
+        if(id === "18112009" && pass === "mottu") {    
+            initApp(id);    
+        } else {    
+            alert("Incorrect authorization code.");    
+        }    
+    }    
+
+    function initApp(roomId) {    
+        document.getElementById('store-layer').style.display = 'none';    
+        document.getElementById('login-modal').style.display = 'none';    
+        document.getElementById('private-layer').style.display = 'flex';    
+
+        peer = new Peer('room-' + roomId, {
+    host: 'peerjs.com',   // public server
+    port: 443,
+    secure: true
+});   
+            
+        peer.on('open', id => console.log('Joined Room:', id));    
+
+        peer.on('connection', conn => {    
+            dataConn = conn;    
+            handleChat();    
+        });    
+
+        peer.on('call', call => {    
+            navigator.mediaDevices.getUserMedia({video: true, audio: true}).then(stream => {    
+                localStream = stream;    
+                document.getElementById('local-video').srcObject = stream;    
+                call.answer(stream);    
+                call.on('stream', rStream => {    
+                    document.getElementById('remote-video').srcObject = rStream;    
+                });    
+            });    
+        });    
+
+        dataConn = peer.connect('room-' + roomId);    
+        handleChat();    
+    }    
+
+    function handleChat() {    
+        if(!dataConn) return;    
+        dataConn.on('data', data => {    
+            appendMsg('Them', data);    
+        });    
+    }    
+
+    function sendMsg() {    
+        const msg = document.getElementById('msg-input').value;    
+        if(msg && dataConn) {    
+            dataConn.send(msg);    
+            appendMsg('You', msg);    
+            document.getElementById('msg-input').value = '';    
+        }    
+    }    
+
+    function appendMsg(sender, text) {    
+        const div = document.createElement('div');    
+        div.style.marginBottom = '8px';    
+        div.innerHTML = `<span style="color:var(--gold); font-weight:600">${sender}:</span> ${text}`;    
+        document.getElementById('chat-messages').appendChild(div);    
+        document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;    
+    }    
+
+    function panic() {
+    if(localStream) localStream.getTracks().forEach(t => t.stop());
+    if(peer) peer.destroy();
+    
+    const sites = [
+        "https://www.nykaa.com",
+        "https://www.sephora.com",
+        "https://hudabeauty.com"
+    ];
+    const randomSite = sites[Math.floor(Math.random() * sites.length)];
+    window.location.href = randomSite;
+}    async function startVideoCall() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({video: true, audio: true});
+        localStream = stream;
+        document.getElementById('local-video').srcObject = stream;
+        const call = peer.call('room-' + document.getElementById('room-id').value, stream);        call.on('stream', rStream => {
+            document.getElementById('remote-video').srcObject = rStream;
+        });
+    } catch(err) {
+        alert("Camera or microphone permission denied!");
+        console.error(err);
+    }
+}
+    function toggleMic() {    
+        if(localStream) {    
+            const t = localStream.getAudioTracks()[0];    
+            t.enabled = !t.enabled;    
+        }    
+    }    
+
+    async function shareScreen() {
+    try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({video: true});
+        peer.call('room-' + document.getElementById('room-id').value, stream);    } catch(err) {
+        alert("Screen share permission denied!");
+        console.error(err);
+    }
+}
+</script>
+
+</body>    
+</html>
